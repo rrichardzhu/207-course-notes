@@ -21,25 +21,66 @@ hide empty members
 '  is the convention used in these notes.)
 
 abstract class Item {
-  - title : String
-  - catalogueNumber : String
-  + getTitle() : String
-  + getCatalogueNumber() : String
+    - title : String
+    - catalogueNumber : String
+    + getTitle() : String
+    + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+interface Borrowable {
+    + getLoanPeriod() : int
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class Book {
+    - loanPeriod : int
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class DVD {
+    - loanPeriod : int
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+class ReferenceItem
 
-' TODO: add the arrows between all of your types.
+abstract class Person {
+    - name : String
+    - email : String
+    + getName() : String
+    + getEmail() : String
+}
+
+class Member {
+    - memberId : String
+    + placeHold(item : Item) : Hold
+    + borrowItem(item : Item) : void
+}
+
+class Librarian {
+    - employeeId : String
+    + manageHolds() : void
+    + registerMember(member : Member) : void
+}
+
+class Hold {
+    - holdDate : Date
+    - status : String
+    + cancel() : void
+}
+
+' Inheritance
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+Person <|-- Member
+Person <|-- Librarian
+
+' Interface implementation
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+' Associations
+Member "1" -- "0..*" Hold : places
+Hold "0..*" -- "1" Item : reserves
+Librarian "0..1" -- "0..*" Hold : manages
 
 @enduml

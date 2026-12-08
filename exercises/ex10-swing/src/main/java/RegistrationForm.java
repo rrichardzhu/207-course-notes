@@ -31,26 +31,46 @@ public class RegistrationForm {
    *
    * @return the form's root panel
    */
-  public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
+  public static javax.swing.JPanel buildForm() {
+      javax.swing.JPanel panel = new javax.swing.JPanel();
+      panel.setLayout(new javax.swing.BoxLayout(
+              panel, javax.swing.BoxLayout.Y_AXIS));
+
+      javax.swing.JPanel firstNamePanel =
+              new javax.swing.JPanel(new java.awt.FlowLayout(
+                      java.awt.FlowLayout.LEFT));
+      firstNamePanel.add(new javax.swing.JLabel("First name:"));
+      firstNamePanel.add(new javax.swing.JTextField(12));
+
+      javax.swing.JPanel lastNamePanel =
+              new javax.swing.JPanel(new java.awt.FlowLayout(
+                      java.awt.FlowLayout.LEFT));
+      lastNamePanel.add(new javax.swing.JLabel("Last name:"));
+      lastNamePanel.add(new javax.swing.JTextField(12));
+
+      javax.swing.JPanel buttonsPanel =
+              new javax.swing.JPanel(new java.awt.FlowLayout(
+                      java.awt.FlowLayout.CENTER));
+      buttonsPanel.add(new javax.swing.JButton("Submit"));
+      buttonsPanel.add(new javax.swing.JButton("Cancel"));
+
+      panel.add(firstNamePanel);
+      panel.add(lastNamePanel);
+      panel.add(buttonsPanel);
+
+      return panel;
   }
 
-  /** Shows the form in a window so you can compare it with the target picture. */
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(
-        () -> {
-          JFrame frame = new JFrame("Registration");
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          frame.setContentPane(buildForm());
-          frame.pack();
-          frame.setVisible(true);
+    /** Shows the form in a window so you can compare it with the target picture. */
+    public static void main(String[] args) {
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            javax.swing.JFrame frame =
+                    new javax.swing.JFrame("Registration");
+            frame.setDefaultCloseOperation(
+                    javax.swing.JFrame.EXIT_ON_CLOSE);
+            frame.setContentPane(buildForm());
+            frame.pack();
+            frame.setVisible(true);
         });
-  }
+    }
 }

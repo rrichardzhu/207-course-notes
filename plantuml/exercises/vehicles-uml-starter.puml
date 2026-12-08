@@ -22,8 +22,26 @@ interface Chargeable {
   + charge() : void
 }
 
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
-'       (with their fields and methods), then add the arrows between all four
-'       types.
+abstract class Vehicle {
+    - brand : String
+    - model : String
+    + start() : void
+    + stop() : void
+}
+
+class Car {
+    - numberOfDoors : int
+    + drive() : void
+}
+
+class ElectricCar {
+    - batteryCapacity : double
+    + charge() : void
+}
+
+Vehicle <|-- Car
+Car <|-- ElectricCar
+Chargeable <|.. ElectricCar
+
 
 @enduml
